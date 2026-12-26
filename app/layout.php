@@ -34,6 +34,12 @@ function render_header(array $meta = []): void
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="<?= e($siteName) ?>" href="<?= e(url('rss.php')) ?>">
 <link rel="icon" href="<?= e(asset('img/favicon.svg')) ?>" type="image/svg+xml">
+<script>
+/* Terapkan tema sebelum halaman digambar agar tidak berkedip. */
+(function(){var t=localStorage.getItem('wf-theme');
+if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+document.documentElement.classList.add('dark');}})();
+</script>
 <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
 <style>:root{--primary:<?= e($primary) ?>}</style>
 <?php if (!empty($meta['json_ld'])): ?>

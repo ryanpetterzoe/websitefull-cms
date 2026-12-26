@@ -1,20 +1,22 @@
-// WebsiteFull CMS — interaksi tampilan publik
+// WebsiteFull CMS — interaksi tampilan publik (Tailwind CSS v4, dark/light)
 (function () {
-  // Mode gelap / terang (tersimpan di browser pengunjung)
-  var saved = localStorage.getItem('wf-theme');
-  if (saved) document.documentElement.setAttribute('data-theme', saved);
+  // Mode gelap / terang berbasis class .dark (tersimpan di browser pengunjung)
   var toggle = document.getElementById('themeToggle');
   if (toggle) {
     var syncIcon = function () {
       toggle.textContent =
-        document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+        document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+      toggle.setAttribute(
+        'aria-label',
+        document.documentElement.classList.contains('dark')
+          ? 'Beralih ke mode terang'
+          : 'Beralih ke mode gelap'
+      );
     };
     syncIcon();
     toggle.addEventListener('click', function () {
-      var next =
-        document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('wf-theme', next);
+      var dark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('wf-theme', dark ? 'dark' : 'light');
       syncIcon();
     });
   }

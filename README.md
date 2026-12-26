@@ -1,6 +1,6 @@
 # WebsiteFull CMS — Portal Berita
 
-Website portal berita **full custom** (PHP murni, tanpa framework) yang siap dicoba di
+Website portal berita **full custom** (PHP murni tanpa framework, tampilan modern **Tailwind CSS v4** dengan mode gelap & terang) yang siap dicoba di
 **XAMPP** atau **Laragon**. Tulis berita seperti blog melalui panel redaksi, dengan
 standar portal berita: kategori, tag, berita utama, berita terkini (ticker),
 halaman redaksi, pedoman media siber, komentar termoderasi, newsletter, SEO,
@@ -16,7 +16,7 @@ RSS, dan sitemap.
   keterangan foto, tag/topik, berita terkait, navigasi sebelum/sesudah
 - Komentar pembaca dengan moderasi & anti-spam (honeypot)
 - Kategori, tag, halaman penulis, arsip, dan pencarian berita
-- Terpopuler, topik hangat, newsletter, mode gelap, responsif untuk HP
+- Terpopuler, topik hangat, newsletter, mode gelap/terang (mengikuti sistem + tombol toggle, tersimpan di browser), responsif untuk HP
 - Halaman statis: Tentang Kami, Redaksi, Pedoman Media Siber,
   Kebijakan Privasi, Iklan & Kerja Sama
 - Formulir kontak redaksi (pesan masuk ke panel admin)
@@ -90,7 +90,7 @@ websitefull-cms/
 │   ├── login.php
 │   ├── logout.php
 │   └── _layout.php
-├── assets/            # CSS, JavaScript, gambar ilustrasi
+├── assets/            # CSS (input.css = sumber Tailwind v4, style.css = hasil compile), JavaScript, gambar
 ├── uploads/           # Gambar unggahan (per tahun/bulan)
 └── database/
     └── schema.sql     # Skema MySQL (referensi; installer membuatnya otomatis)
