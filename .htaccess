@@ -1,6 +1,9 @@
 # WebsiteFull CMS — URL bersih untuk Apache (XAMPP / Laragon)
 RewriteEngine On
 
+# Cegah URL installer dengan garis miring di akhir (/install.php/)
+RewriteRule ^install\.php/$ install.php [R=302,L]
+
 # Jangan arahkan file & folder yang benar-benar ada
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d

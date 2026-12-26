@@ -8,6 +8,16 @@ declare(strict_types=1);
  */
 
 session_start();
+
+// URL dengan garis miring di akhir (mis. /install.php/) membuat path aset
+// relatif rusak dan halaman tampak kosong — arahkan ke URL yang benar.
+$requestPath = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?: '';
+if (str_ends_with($requestPath, '/install.php/')) {
+    header('Location: ' . substr($requestPath, 0, -1));
+    exit;
+}
+$assetBase = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/install.php')), '/');
+
 $root = __DIR__;
 $configFile = $root . '/config.php';
 $alreadyInstalled = is_file($configFile);
@@ -262,7 +272,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$alreadyInstalled) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instalasi WebsiteFull CMS</title>
-<link rel="stylesheet" href="assets/css/admin.css">
+<link rel="stylesheet" href="<?= e($assetBase) ?>/assets/css/admin.css">
 </head>
 <body>
 <div class="login-wrap">
