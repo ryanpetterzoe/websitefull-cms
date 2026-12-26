@@ -23,7 +23,10 @@ define('CONFIG_FILE', ROOT_PATH . '/config.php');
 function base_path(): string
 {
     $script = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '/index.php');
-    $dir = rtrim(dirname($script), '/');
+    // Di Windows, dirname('/index.php') menghasilkan '\' — normalisasi lagi
+    // agar URL tidak menjadi '\/install.php' (ditafsirkan browser sebagai
+    // host "install.php").
+    $dir = rtrim(str_replace('\\', '/', dirname($script)), '/');
     // Halaman di /admin memakai folder induk sebagai basis.
     if (str_ends_with($dir, '/admin')) {
         $dir = substr($dir, 0, -6);
