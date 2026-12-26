@@ -43,3 +43,34 @@
     });
   });
 })();
+
+// Slideshow berita pilihan di hero beranda
+(function () {
+  document.querySelectorAll('[data-slideshow]').forEach(function (box) {
+    var slides = box.querySelectorAll('.slide');
+    var dots = box.querySelectorAll('.slide-dots button');
+    if (slides.length < 2) return;
+    var index = 0;
+    var timer = null;
+    function show(next) {
+      slides[index].classList.remove('active');
+      if (dots[index]) dots[index].classList.remove('active');
+      index = (next + slides.length) % slides.length;
+      slides[index].classList.add('active');
+      if (dots[index]) dots[index].classList.add('active');
+    }
+    function play() {
+      timer = setInterval(function () { show(index + 1); }, 5000);
+    }
+    function restart() {
+      clearInterval(timer);
+      play();
+    }
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () { show(i); restart(); });
+    });
+    box.addEventListener('mouseenter', function () { clearInterval(timer); });
+    box.addEventListener('mouseleave', play);
+    play();
+  });
+})();

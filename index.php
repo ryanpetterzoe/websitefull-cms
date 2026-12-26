@@ -137,25 +137,52 @@ if ($route === '') {
     if ($featured) {
         $hero = $featured[0];
         ?>
-        <section class="hero">
-            <a class="hero-main" href="<?= e(article_url($hero)) ?>">
-                <img src="<?= e(article_image($hero)) ?>" alt="<?= e($hero['title']) ?>">
-                <div class="hero-overlay">
-                    <?php if (!empty($hero['category_name'])): ?>
-                    <span class="badge"><?= e($hero['category_name']) ?></span>
-                    <?php endif; ?>
+        <section class="hero-band">
+            <img class="hero-band-bg" src="<?= e(article_image($hero)) ?>" alt="">
+            <div class="hero-band-shade"></div>
+            <div class="container hero-band-inner">
+                <div>
+                    <span class="hero-eyebrow">Berita Utama<?= !empty($hero['category_name']) ? ' · ' . e($hero['category_name']) : '' ?></span>
                     <h1><?= e($hero['title']) ?></h1>
-                    <p><?= e($hero['excerpt'] ?: excerpt($hero['content'], 150)) ?></p>
-                    <span class="meta" style="color:#ddd">
-                        <span><?= e($hero['author_name'] ?? 'Redaksi') ?></span>
+                    <p class="hero-excerpt"><?= e($hero['excerpt'] ?: excerpt($hero['content'], 180)) ?></p>
+                    <div class="hero-meta">
+                        <span>Oleh <?= e($hero['author_name'] ?? 'Redaksi') ?></span>
                         <span><?= e(time_ago($hero['published_at'])) ?></span>
+                    </div>
+                    <a class="btn hero-cta" href="<?= e(article_url($hero)) ?>">Baca Berita Utama <span aria-hidden="true">&rarr;</span></a>
+                </div>
+                <div class="hero-slide-card" data-slideshow>
+                    <?php foreach ($featured as $i => $slide): ?>
+                    <a class="slide<?= $i === 0 ? ' active' : '' ?>" href="<?= e(article_url($slide)) ?>">
+                        <img src="<?= e(article_image($slide)) ?>" alt="<?= e($slide['title']) ?>">
+                        <span class="hero-slide-caption">
+                            <small><?= e($slide['category_name'] ?? 'Berita') ?> · <?= e(time_ago($slide['published_at'])) ?></small>
+                            <strong><?= e($slide['title']) ?></strong>
+                        </span>
+                    </a>
+                    <?php endforeach; ?>
+                    <span class="slide-dots" role="tablist" aria-label="Berita pilihan">
+                        <?php foreach ($featured as $i => $slide): ?>
+                        <button type="button" class="<?= $i === 0 ? 'active' : '' ?>" aria-label="Slide <?= $i + 1 ?>"></button>
+                        <?php endforeach; ?>
                     </span>
                 </div>
-            </a>
-            <div class="hero-side">
-                <?php foreach (array_slice($featured, 1, 4) as $article) article_card($article, 'compact'); ?>
             </div>
         </section>
+        <form class="search-card" action="<?= e(url('cari')) ?>" method="get" role="search">
+            <div>
+                <label for="homeSearch">Temukan berita yang Anda cari</label>
+                <div class="field">
+                    <input id="homeSearch" type="search" name="q" placeholder="Kata kunci, topik, atau peristiwa…">
+                </div>
+            </div>
+            <button type="submit" class="btn">Cari Berita &rarr;</button>
+            <div class="category-chips" style="grid-column:1/-1">
+                <?php foreach (array_slice($categories, 0, 8) as $category): ?>
+                <a href="<?= e(url('kategori/' . $category['slug'])) ?>"><?= e($category['name']) ?></a>
+                <?php endforeach; ?>
+            </div>
+        </form>
         <?php
     }
     ?>
@@ -165,16 +192,21 @@ if ($route === '') {
                 <div><span class="eyebrow">Kabar Terkini</span><h2>Berita Terbaru</h2></div>
                 <a href="<?= e(url('arsip')) ?>">Lihat Semua &raquo;</a>
             </div>
-            <div class="grid" style="grid-template-columns:repeat(2,1fr)">
+            <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
                 <?php foreach ($latest as $article) article_card($article); ?>
             </div>
         </div>
         <?php sidebar(); ?>
     </div>
     <?php
+    $bandIndex = 0;
     foreach (array_slice($categories, 0, 4) as $category) {
         $items = get_articles(['category_id' => $category['id'], 'limit' => 3]);
         if (!$items) continue;
+        $bandIndex++;
+        if ($bandIndex % 2 === 1) {
+            echo '<section class="section-band"><div class="container">';
+        }
         ?>
         <div class="section-head">
             <div><span class="eyebrow">Rubrik</span><h2><?= e($category['name']) ?></h2></div>
@@ -184,7 +216,24 @@ if ($route === '') {
             <?php foreach ($items as $article) article_card($article); ?>
         </div>
         <?php
+        if ($bandIndex % 2 === 1) {
+            echo '</div></section>';
+        }
     }
+    ?>
+    <section class="cta-banner">
+        <div>
+            <span class="hero-eyebrow">Newsletter</span>
+            <h2>Berita terpenting, langsung ke email Anda</h2>
+            <p>Satu ringkasan pilihan redaksi setiap pagi. Tanpa spam, berhenti kapan saja.</p>
+        </div>
+        <form class="newsletter-form" action="<?= e(url('newsletter')) ?>" method="post">
+            <?= csrf_field() ?>
+            <input type="email" name="email" placeholder="Alamat email Anda" required aria-label="Alamat email">
+            <button type="submit">Berlangganan</button>
+        </form>
+    </section>
+    <?php
     render_footer();
     exit;
 }
