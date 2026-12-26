@@ -16,7 +16,7 @@ function render_header(array $meta = []): void
         $breaking = get_articles(['limit' => 5]);
     }
     $primary = preg_match('/^#[0-9a-fA-F]{6}$/', setting('primary_color'))
-        ? setting('primary_color') : '#c0392b';
+        ? setting('primary_color') : '#0891b2';
     ?>
 <!DOCTYPE html>
 <html lang="id">

@@ -105,7 +105,7 @@ function seed_data(PDO $pdo, array $input): int
         'site_name' => $input['site_name'],
         'site_tagline' => 'Berita Terkini, Akurat, dan Terpercaya',
         'site_description' => 'Portal berita dengan liputan nasional, politik, ekonomi, teknologi, olahraga, hiburan, dan gaya hidup.',
-        'primary_color' => '#c0392b',
+        'primary_color' => '#0891b2',
         'contact_email' => $input['admin_email'],
         'comments_enabled' => '1', 'comments_moderation' => '1', 'posts_per_page' => '9',
     ];

@@ -259,7 +259,7 @@ function settings(): array
             'site_name' => 'Portal Berita',
             'site_tagline' => 'Berita Terkini, Akurat, dan Terpercaya',
             'site_description' => 'Portal berita dengan liputan nasional, politik, ekonomi, teknologi, olahraga, dan gaya hidup.',
-            'primary_color' => '#c0392b',
+            'primary_color' => '#0891b2',
             'contact_email' => 'redaksi@example.com',
             'contact_phone' => '',
             'contact_address' => '',

@@ -21,7 +21,7 @@
 @layer base {
   html { scroll-behavior: smooth; }
   body {
-    @apply bg-zinc-100 text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
+    @apply bg-[#f5f8fb] text-slate-900 antialiased dark:bg-[#07101f] dark:text-[#e6f0f7];
     font-family: var(--font-sans);
   }
   ::selection { background: var(--primary); color: #fff; }
@@ -32,57 +32,56 @@
   .main-content { @apply min-h-[60vh] pt-6 pb-16; }
 
   /* ---------- Header ---------- */
-  .topbar { @apply bg-zinc-950 text-[13px] text-zinc-300 dark:bg-black; }
+  .topbar { @apply border-b border-slate-200/70 text-[13px] text-slate-500 dark:border-white/10 dark:text-slate-400; }
   .topbar-inner { @apply flex flex-wrap items-center justify-between gap-3 py-2; }
   .topbar-links { @apply flex items-center gap-4; }
-  .topbar-links a { @apply transition hover:text-white; }
+  .topbar-links a { @apply transition hover:text-cyan-700 dark:hover:text-cyan-300; }
   .theme-toggle {
-    @apply grid size-8 cursor-pointer place-items-center rounded-full border border-white/20
-           text-sm transition hover:bg-white/10;
+    @apply grid size-9 cursor-pointer place-items-center rounded-[10px] border border-slate-300
+           text-sm transition hover:border-cyan-600 hover:text-cyan-700
+           dark:border-white/20 dark:hover:text-cyan-300;
   }
   .masthead { @apply flex flex-wrap items-center justify-between gap-5 py-6; }
   .logo { @apply flex items-center gap-3; }
   .logo-mark {
     @apply grid size-14 place-items-center rounded-2xl text-3xl font-bold text-white shadow-lg;
-    background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 55%, #000));
-    font-family: var(--font-serif);
+    background: linear-gradient(135deg,#0f766e,#0891b2 55%,#2563eb);
   }
   .logo-text {
     @apply flex flex-col text-[32px] leading-none font-extrabold tracking-tight;
-    font-family: var(--font-serif);
   }
   .logo-text small {
-    @apply mt-1 text-xs font-normal tracking-wide text-zinc-500 dark:text-zinc-400;
+    @apply mt-1 text-xs font-normal tracking-wide text-slate-500 dark:text-slate-400;
     font-family: var(--font-sans);
   }
   .search-form {
-    @apply flex overflow-hidden rounded-full border border-zinc-200 bg-white shadow-sm
-           focus-within:ring-2 dark:border-zinc-800 dark:bg-zinc-900;
+    @apply flex overflow-hidden rounded-full border border-slate-200 bg-white shadow-sm
+           focus-within:ring-2 dark:border-white/10 dark:bg-[#0f1e33];
     --tw-ring-color: var(--primary);
   }
   .search-form input {
-    @apply min-w-52 bg-transparent px-5 py-2.5 text-sm outline-none placeholder:text-zinc-400;
+    @apply min-w-52 bg-transparent px-5 py-2.5 text-sm outline-none placeholder:text-slate-400;
   }
   .search-form button {
     @apply cursor-pointer px-5 text-white transition hover:brightness-110;
-    background: var(--primary);
+    background: linear-gradient(90deg,#0f766e,#0891b2 55%,#2563eb);
   }
   .main-nav {
-    @apply sticky top-0 z-50 shadow-lg backdrop-blur;
-    background: color-mix(in srgb, var(--primary) 92%, transparent);
+    @apply sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 shadow-[0_8px_30px_rgba(8,145,178,.08)]
+           backdrop-blur-md dark:border-white/10 dark:bg-[#0b1728]/90;
   }
   .nav-inner { @apply flex items-center; }
-  .nav-toggle { @apply cursor-pointer px-2 py-3 text-xl text-white md:hidden; }
+  .nav-toggle { @apply cursor-pointer px-2 py-3 text-xl md:hidden; }
   .main-nav ul { @apply m-0 hidden w-full list-none flex-wrap p-0 md:flex md:w-auto; }
   .main-nav ul.open { @apply flex flex-col md:flex-row; }
   .main-nav a {
-    @apply block px-4 py-3 text-[15px] font-semibold text-white/95 transition hover:bg-black/20 hover:text-white;
+    @apply block px-4 py-3 text-sm font-bold text-slate-700 transition hover:text-cyan-700
+           dark:text-slate-200 dark:hover:text-cyan-300;
   }
-  .ticker { @apply border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900; }
+  .ticker { @apply border-b border-slate-200/70 bg-white/70 dark:border-white/10 dark:bg-white/5; }
   .ticker-inner { @apply flex items-center gap-4 overflow-hidden py-2.5; }
   .ticker-label {
-    @apply shrink-0 rounded-md px-2.5 py-1 text-[11px] font-extrabold tracking-widest text-white;
-    background: var(--primary);
+    @apply shrink-0 rounded-md bg-red-600 px-2.5 py-1 text-[11px] font-extrabold tracking-widest text-white;
   }
   .ticker-track {
     @apply flex gap-10 overflow-x-auto text-sm whitespace-nowrap;
@@ -93,68 +92,70 @@
 
   /* ---------- Umum ---------- */
   .alert {
-    @apply mb-5 rounded-2xl border border-zinc-200 bg-white px-5 py-3.5 shadow-sm
-           dark:border-zinc-800 dark:bg-zinc-900;
+    @apply mb-5 rounded-2xl border border-slate-200 bg-white px-5 py-3.5 shadow-sm
+           dark:border-white/10 dark:bg-[#0f1e33];
   }
   .alert-success { @apply border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-200; }
   .alert-error { @apply border-red-300 bg-red-50 text-red-900 dark:border-red-900 dark:bg-red-950 dark:text-red-200; }
   .btn {
-    @apply inline-block cursor-pointer rounded-full px-6 py-2.5 text-sm font-semibold text-white
-           shadow-md transition hover:-translate-y-0.5 hover:shadow-lg hover:brightness-110;
-    background: var(--primary);
+    @apply inline-block cursor-pointer rounded-xl px-6 py-2.5 text-sm font-semibold text-white
+           shadow-lg shadow-cyan-600/25 transition hover:-translate-y-0.5 hover:shadow-[0_24px_55px_rgba(8,145,178,.16)] hover:brightness-110;
+    background: linear-gradient(90deg,#0f766e,#0891b2 55%,#2563eb);
   }
   .btn-secondary {
-    @apply border border-zinc-200 bg-white text-zinc-900 shadow-sm hover:bg-zinc-50
-           dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800;
+    @apply border border-slate-200 bg-white text-slate-900 shadow-sm hover:bg-slate-50
+           dark:border-white/15 dark:bg-[#0f1e33] dark:text-[#e6f0f7] dark:hover:bg-slate-800;
   }
   .badge {
-    @apply inline-block rounded-full px-3 py-1 text-[11px] font-bold tracking-wider text-white uppercase shadow;
-    background: var(--primary);
+    @apply inline-block rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold tracking-wider
+           text-slate-800 uppercase shadow backdrop-blur;
   }
-  .meta { @apply flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400; }
+  .meta { @apply flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400; }
+  .eyebrow {
+    @apply mb-2 block text-[11px] font-extrabold tracking-[0.22em] text-cyan-700 uppercase
+           dark:text-cyan-300;
+  }
   .section-head {
-    @apply mt-10 mb-6 flex items-center justify-between border-b-2 pb-3;
-    border-color: var(--primary);
+    @apply mt-14 mb-7 flex items-end justify-between gap-4;
   }
-  .section-head h2 { @apply m-0 text-2xl font-extrabold tracking-tight; font-family: var(--font-serif); }
-  .section-head a { @apply text-sm font-semibold hover:underline; color: var(--primary); }
+  .section-head h2 { @apply m-0 text-3xl font-extrabold tracking-tight sm:text-4xl; }
+  .section-head a { @apply shrink-0 text-sm font-bold text-cyan-700 hover:underline dark:text-cyan-300; }
   .grid { @apply grid gap-6 sm:grid-cols-2 lg:grid-cols-3; }
   .list-stack { @apply grid gap-5; }
   .content-layout { @apply grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_340px]; }
   .page-head { @apply mb-8; }
-  .page-head h1 { @apply m-0 text-4xl font-extrabold tracking-tight; font-family: var(--font-serif); }
-  .page-head p { @apply mt-2 text-zinc-500 dark:text-zinc-400; }
-  .empty-state { @apply px-5 py-16 text-center text-zinc-500 dark:text-zinc-400; }
+  .page-head h1 { @apply m-0 text-4xl font-extrabold tracking-tight; }
+  .page-head p { @apply mt-2 text-slate-500 dark:text-slate-400; }
+  .empty-state { @apply px-5 py-16 text-center text-slate-500 dark:text-slate-400; }
   .empty-state .big { @apply text-5xl; }
   .pagination { @apply my-10 flex flex-wrap justify-center gap-2; }
   .pagination a {
-    @apply rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm shadow-sm transition
-           hover:-translate-y-0.5 dark:border-zinc-800 dark:bg-zinc-900;
+    @apply rounded-full border border-slate-200 bg-white px-4 py-2 text-sm shadow-sm transition
+           hover:-translate-y-0.5 dark:border-white/10 dark:bg-[#0f1e33];
   }
   .pagination a.active { @apply border-transparent text-white; background: var(--primary); }
 
   /* ---------- Hero & kartu ---------- */
   .hero { @apply mb-4 grid gap-6 lg:grid-cols-[2fr_1fr]; }
   .hero-main {
-    @apply relative block min-h-[340px] overflow-hidden rounded-3xl shadow-xl sm:min-h-[420px];
+    @apply relative block min-h-[340px] overflow-hidden rounded-[24px] shadow-2xl shadow-cyan-900/20 sm:min-h-[460px];
   }
   .hero-main img {
     @apply absolute inset-0 size-full object-cover transition duration-700 hover:scale-105;
   }
   .hero-overlay {
-    @apply absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent
+    @apply absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#07101f]/95 via-[#0b1728]/55 to-transparent
            px-6 pt-24 pb-6 text-white sm:px-8;
   }
   .hero-overlay h1, .hero-overlay h2 {
     @apply my-3 text-3xl leading-tight font-extrabold sm:text-4xl;
-    font-family: var(--font-serif);
   }
   .hero-overlay p { @apply m-0 text-white/90; }
   .hero-side { @apply grid gap-5; }
   .card {
-    @apply flex flex-col overflow-hidden rounded-3xl border border-zinc-200/80 bg-white shadow-sm
-           transition duration-300 hover:-translate-y-1 hover:shadow-xl
-           dark:border-zinc-800 dark:bg-zinc-900;
+    @apply flex flex-col overflow-hidden rounded-[20px] border border-slate-200/70 bg-white shadow-[0_18px_45px_rgba(15,23,42,.07)]
+           transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_55px_rgba(8,145,178,.16)]
+           dark:border-white/10 dark:bg-[#0f1e33];
   }
   .card-thumb { @apply relative block overflow-hidden; }
   .card-thumb img { @apply h-48 w-full object-cover transition duration-500 hover:scale-105; }
@@ -162,10 +163,9 @@
   .card-body { @apply flex flex-1 flex-col gap-2.5 p-5; }
   .card-body h3 {
     @apply m-0 text-lg leading-snug font-bold;
-    font-family: var(--font-serif);
   }
   .card-body h3 a { @apply transition hover:opacity-70; }
-  .card-body p { @apply m-0 flex-1 text-sm text-zinc-500 dark:text-zinc-400; }
+  .card-body p { @apply m-0 flex-1 text-sm text-slate-500 dark:text-slate-400; }
   .card.compact { @apply flex-row; }
   .card.compact .card-thumb { @apply basis-[38%] shrink-0; }
   .card.compact .card-thumb img { @apply h-full min-h-28; }
@@ -174,66 +174,69 @@
   /* ---------- Sidebar ---------- */
   .sidebar { @apply grid gap-6 lg:sticky lg:top-20; }
   .widget {
-    @apply rounded-3xl border border-zinc-200/80 bg-white p-6 shadow-sm
-           dark:border-zinc-800 dark:bg-zinc-900;
+    @apply rounded-[20px] border border-slate-200/80 bg-white p-6 shadow-sm
+           dark:border-white/10 dark:bg-[#0f1e33];
   }
   .widget-title {
-    @apply mt-0 mb-5 border-b-2 pb-2.5 text-lg font-extrabold;
-    border-color: var(--primary);
-    font-family: var(--font-serif);
+    @apply mt-0 mb-5 text-lg font-extrabold tracking-tight;
+  }
+  .widget-title::before {
+    content: "";
+    @apply mb-2 block h-1 w-10 rounded-full;
+    background: linear-gradient(90deg,#0f766e,#0891b2 55%,#2563eb);
   }
   .popular-list { @apply m-0 grid list-none gap-5 p-0; }
   .popular-list li { @apply flex gap-3.5; }
-  .rank { @apply text-3xl leading-none font-extrabold; color: var(--primary); font-family: var(--font-serif); }
+  .rank { @apply text-3xl leading-none font-extrabold; color: var(--primary); }
   .popular-list a { @apply block leading-snug font-semibold transition hover:opacity-70; }
-  .popular-list small { @apply text-zinc-500 dark:text-zinc-400; }
+  .popular-list small { @apply text-slate-500 dark:text-slate-400; }
   .category-list { @apply m-0 list-none p-0; }
   .category-list li {
-    @apply flex items-center justify-between border-b border-zinc-100 py-2.5 last:border-0
-           dark:border-zinc-800;
+    @apply flex items-center justify-between border-b border-slate-100 py-2.5 last:border-0
+           dark:border-white/10;
   }
   .category-list span {
-    @apply rounded-full border border-zinc-200 bg-zinc-50 px-2.5 text-xs dark:border-zinc-700 dark:bg-zinc-800;
+    @apply rounded-full border border-slate-200 bg-slate-50 px-2.5 text-xs dark:border-white/15 dark:bg-white/10;
   }
   .tag-cloud { @apply flex flex-wrap gap-2; }
   .tag-cloud a {
-    @apply rounded-full border border-zinc-200 px-3.5 py-1.5 text-sm transition
-           hover:text-white dark:border-zinc-700;
+    @apply rounded-full border border-slate-200 px-3.5 py-1.5 text-sm transition
+           hover:text-white dark:border-white/15;
   }
   .tag-cloud a:hover { background: var(--primary); border-color: var(--primary); }
   .newsletter-form { @apply flex flex-col gap-2.5; }
   .newsletter-form input {
-    @apply rounded-full border border-zinc-200 bg-zinc-50 px-4 py-2.5 text-sm outline-none
-           focus:ring-2 dark:border-zinc-700 dark:bg-zinc-800;
+    @apply rounded-full border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm outline-none
+           focus:ring-2 dark:border-white/15 dark:bg-white/10;
     --tw-ring-color: var(--primary);
   }
   .newsletter-form button {
-    @apply cursor-pointer rounded-full py-2.5 text-sm font-semibold text-white transition hover:brightness-110;
-    background: var(--primary);
+    @apply cursor-pointer rounded-xl py-2.5 text-sm font-semibold text-white shadow-lg shadow-cyan-600/25
+           transition hover:brightness-110;
+    background: linear-gradient(90deg,#0f766e,#0891b2 55%,#2563eb);
   }
 
   /* ---------- Artikel ---------- */
-  .breadcrumb { @apply mb-4 text-sm text-zinc-500 dark:text-zinc-400; }
+  .breadcrumb { @apply mb-4 text-sm text-slate-500 dark:text-slate-400; }
   .breadcrumb a:hover { color: var(--primary); }
   .article-head h1 {
     @apply my-4 text-4xl leading-[1.15] font-extrabold tracking-tight sm:text-[44px];
-    font-family: var(--font-serif);
   }
-  .article-lead { @apply mb-6 text-lg text-zinc-500 dark:text-zinc-400; }
+  .article-lead { @apply mb-6 text-lg text-slate-500 dark:text-slate-400; }
   .byline {
-    @apply mb-7 flex flex-wrap items-center justify-between gap-4 border-y border-zinc-200 py-4
-           dark:border-zinc-800;
+    @apply mb-7 flex flex-wrap items-center justify-between gap-4 border-y border-slate-200 py-4
+           dark:border-white/10;
   }
   .author-box { @apply flex items-center gap-3; }
   .avatar {
     @apply grid size-12 shrink-0 place-items-center rounded-full object-cover text-lg font-bold text-white;
-    background: var(--primary);
+    background: linear-gradient(135deg,#0f766e,#2563eb);
   }
-  .author-box small { @apply block text-zinc-500 dark:text-zinc-400; }
+  .author-box small { @apply block text-slate-500 dark:text-slate-400; }
   .share-buttons { @apply flex flex-wrap gap-2; }
   .share-buttons a, .share-buttons button {
-    @apply cursor-pointer rounded-full border border-zinc-200 bg-white px-4 py-1.5 text-[13px]
-           transition hover:text-white dark:border-zinc-700 dark:bg-zinc-900;
+    @apply cursor-pointer rounded-full border border-slate-200 bg-white px-4 py-1.5 text-[13px]
+           transition hover:text-white dark:border-white/15 dark:bg-[#0f1e33];
     font-family: var(--font-sans);
   }
   .share-buttons a:hover, .share-buttons button:hover {
@@ -241,16 +244,15 @@
   }
   .article-figure { @apply mx-0 mt-0 mb-8; }
   .article-figure img { @apply w-full rounded-3xl shadow-lg; }
-  .article-figure figcaption { @apply mt-2.5 text-center text-sm text-zinc-500 dark:text-zinc-400; }
-  .article-content { @apply text-[17px] leading-[1.9] text-zinc-800 dark:text-zinc-200; }
+  .article-figure figcaption { @apply mt-2.5 text-center text-sm text-slate-500 dark:text-slate-400; }
+  .article-content { @apply text-[17px] leading-[1.9] text-slate-800 dark:text-slate-200; }
   .article-content p { @apply my-5; }
-  .article-content h2 { @apply mt-9 mb-4 text-[28px] font-extrabold; font-family: var(--font-serif); }
-  .article-content h3 { @apply mt-8 mb-3 text-[22px] font-bold; font-family: var(--font-serif); }
+  .article-content h2 { @apply mt-9 mb-4 text-[28px] font-extrabold; }
+  .article-content h3 { @apply mt-8 mb-3 text-[22px] font-bold; }
   .article-content blockquote {
-    @apply my-7 rounded-r-2xl border-l-4 bg-zinc-50 px-6 py-3 text-lg text-zinc-600 italic
-           dark:bg-zinc-900 dark:text-zinc-300;
+    @apply my-7 rounded-r-2xl border-l-4 bg-slate-50 px-6 py-3 text-lg text-slate-600 italic
+           dark:bg-[#0f1e33] dark:text-slate-300;
     border-color: var(--primary);
-    font-family: var(--font-serif);
   }
   .article-content img { @apply mx-auto my-6 rounded-3xl; }
   .article-content a { @apply underline; color: var(--primary); }
@@ -258,14 +260,14 @@
   .article-content ol { @apply my-5 list-decimal pl-6; }
   .article-tags { @apply my-8 flex flex-wrap items-center gap-2; }
   .article-tags a {
-    @apply rounded-full border border-zinc-200 bg-white px-4 py-1.5 text-sm transition
-           hover:text-white dark:border-zinc-700 dark:bg-zinc-900;
+    @apply rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm transition
+           hover:text-white dark:border-white/15 dark:bg-[#0f1e33];
   }
   .article-tags a:hover { background: var(--primary); border-color: var(--primary); }
   .prev-next { @apply my-8 grid gap-4 sm:grid-cols-2; }
   .prev-next a {
-    @apply rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm transition
-           hover:-translate-y-0.5 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900;
+    @apply rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition
+           hover:-translate-y-0.5 hover:shadow-lg dark:border-white/10 dark:bg-[#0f1e33];
   }
   .prev-next small {
     @apply text-[11px] font-bold tracking-widest uppercase;
@@ -276,36 +278,36 @@
   /* ---------- Komentar & formulir ---------- */
   .comments { @apply mt-10; }
   .comment {
-    @apply mb-4 rounded-3xl border border-zinc-200/80 bg-white p-5 shadow-sm
-           dark:border-zinc-800 dark:bg-zinc-900;
+    @apply mb-4 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm
+           dark:border-white/10 dark:bg-[#0f1e33];
   }
   .comment-head { @apply flex flex-wrap justify-between gap-3; }
-  .comment-head small { @apply text-zinc-500 dark:text-zinc-400; }
+  .comment-head small { @apply text-slate-500 dark:text-slate-400; }
   .comment p { @apply mt-2 mb-0; }
   .form-card {
-    @apply rounded-3xl border border-zinc-200/80 bg-white p-6 shadow-sm sm:p-8
-           dark:border-zinc-800 dark:bg-zinc-900;
+    @apply rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8
+           dark:border-white/10 dark:bg-[#0f1e33];
   }
   .form-group { @apply mb-4; }
   .form-group label { @apply mb-1.5 block text-sm font-semibold; }
   .form-group input, .form-group textarea, .form-group select {
-    @apply w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 outline-none
-           focus:ring-2 dark:border-zinc-700 dark:bg-zinc-800;
+    @apply w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none
+           focus:ring-2 dark:border-white/15 dark:bg-white/10;
     --tw-ring-color: var(--primary);
     font-family: var(--font-sans);
   }
   .form-row { @apply grid gap-4 sm:grid-cols-2; }
 
   /* ---------- Footer ---------- */
-  .site-footer { @apply mt-6 bg-zinc-950 text-zinc-400 dark:bg-black; }
+  .site-footer { @apply mt-16 bg-[#12374d] text-slate-300 dark:bg-[#0a2233]; }
   .footer-grid { @apply grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.4fr]; }
-  .site-footer h3 { @apply mt-0 mb-3 text-2xl font-extrabold text-white; font-family: var(--font-serif); }
+  .site-footer h3 { @apply mt-0 mb-3 text-2xl font-extrabold text-white; }
   .site-footer h4 { @apply mt-0 mb-4 font-bold text-white; }
   .site-footer ul { @apply m-0 grid list-none gap-2.5 p-0; }
   .site-footer a { @apply transition hover:text-white; }
   .social-links { @apply flex flex-wrap gap-4; }
   .footer-bottom { @apply border-t border-white/10 py-5 text-sm; }
   .site-footer .newsletter-form input {
-    @apply border-white/20 bg-white/10 text-white placeholder:text-zinc-500;
+    @apply border-white/20 bg-white/10 text-white placeholder:text-slate-500;
   }
 }

@@ -162,7 +162,7 @@ if ($route === '') {
     <div class="content-layout">
         <div>
             <div class="section-head">
-                <h2>Berita Terbaru</h2>
+                <div><span class="eyebrow">Kabar Terkini</span><h2>Berita Terbaru</h2></div>
                 <a href="<?= e(url('arsip')) ?>">Lihat Semua &raquo;</a>
             </div>
             <div class="grid" style="grid-template-columns:repeat(2,1fr)">
@@ -177,7 +177,7 @@ if ($route === '') {
         if (!$items) continue;
         ?>
         <div class="section-head">
-            <h2><?= e($category['name']) ?></h2>
+            <div><span class="eyebrow">Rubrik</span><h2><?= e($category['name']) ?></h2></div>
             <a href="<?= e(url('kategori/' . $category['slug'])) ?>">Semua <?= e($category['name']) ?> &raquo;</a>
         </div>
         <div class="grid">
@@ -345,7 +345,7 @@ if (($segments[0] ?? '') === 'artikel' && isset($segments[1])) {
     </div>
 
     <?php if ($related): ?>
-    <div class="section-head"><h2>Berita Terkait</h2></div>
+    <div class="section-head"><div><span class="eyebrow">Baca Juga</span><h2>Berita Terkait</h2></div></div>
     <div class="grid">
         <?php foreach ($related as $item) article_card($item); ?>
     </div>

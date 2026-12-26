@@ -32,7 +32,7 @@ function admin_header(string $title, string $active = ''): array
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($title) ?> — Admin <?= e(setting('site_name')) ?></title>
 <link rel="stylesheet" href="../assets/css/admin.css">
-<style>:root{--primary:<?= e(preg_match('/^#[0-9a-fA-F]{6}$/', setting('primary_color')) ? setting('primary_color') : '#c0392b') ?>}</style>
+<style>:root{--primary:<?= e(preg_match('/^#[0-9a-fA-F]{6}$/', setting('primary_color')) ? setting('primary_color') : '#0891b2') ?>}</style>
 </head>
 <body>
 <div class="admin-shell">
