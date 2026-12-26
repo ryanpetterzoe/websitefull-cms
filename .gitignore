@@ -1,0 +1,8 @@
+# Konfigurasi lokal & database (dibuat installer)
+config.php
+database.sqlite
+
+# File unggahan pengguna (foldernya tetap dipertahankan)
+uploads/*
+!uploads/.htaccess
+!uploads/.gitkeep

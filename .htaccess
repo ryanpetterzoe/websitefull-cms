@@ -1,0 +1,16 @@
+# WebsiteFull CMS — URL bersih untuk Apache (XAMPP / Laragon)
+RewriteEngine On
+
+# Jangan arahkan file & folder yang benar-benar ada
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Semua rute lain masuk ke front controller
+RewriteRule ^(.*)$ index.php?route=$1 [QSA,L]
+
+# Keamanan dasar
+Options -Indexes
+<FilesMatch "^(config\.php|database\.sqlite)$">
+    Require all denied
+</FilesMatch>
